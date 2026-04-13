@@ -3,16 +3,24 @@ import java.util.Scanner;
 public class cadastro_login {
     private static String emailCadastrado = null;
     private static String senhaCadastrada = null;
+    private static TipoConta tipoConta = null;
 
-    public static String executar(Scanner scanner) {  // <- String aqui, não void!
+    public static String executar(Scanner scanner) {
         int opcao = 0;
 
         while (true) {
             System.out.println("\n1- Login");
             System.out.println("2- Cadastro");
             System.out.println("3- Sair");
-            opcao = scanner.nextInt();
-            scanner.nextLine();
+
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+                scanner.nextLine();
+            } else {
+                scanner.nextLine();
+                System.out.println("Opção inválida.");
+                continue;
+            }
 
             switch (opcao) {
                 case 1:
@@ -25,7 +33,7 @@ public class cadastro_login {
                         System.out.println("Nenhum usuário cadastrado ainda.");
                     } else if (email.equals(emailCadastrado) && senha.equals(senhaCadastrada)) {
                         System.out.println("Login realizado! Bem-vindo, " + email);
-                        return email;  // <- retorna o email pro Main
+                        return email;
                     } else {
                         System.out.println("Email ou senha incorretos.");
                     }
@@ -41,22 +49,38 @@ public class cadastro_login {
 
                     if (csenha.length() < 6) {
                         System.out.println("Senha muito curta (mínimo 6 caracteres).");
+                        break;
                     } else if (!csenha.equals(cfsenha)) {
                         System.out.println("As senhas não são iguais.");
-                    } else {
-                        emailCadastrado = cemail;
-                        senhaCadastrada = csenha;
-                        System.out.println("Cadastro realizado! Agora faça login.");
+                        break;
                     }
+
+                    // escolha do tipo de conta
+                    System.out.println("Tipo de conta:");
+                    System.out.println("1- Corrente");
+                    System.out.println("2- Poupança");
+                    int tipo = scanner.nextInt();
+                    scanner.nextLine();
+                    tipoConta = (tipo == 1) ? TipoConta.CORRENTE : TipoConta.POUPANCA;
+
+
+                    (tipoConta == TipoConta.CORRENTE ? "Conta Corrente" : "Poupança") +
+                    System.out.println("Cadastro realizado como " +
+                            (tipoConta == TipoConta.Corrente ? "Conta Corrente" : "Poupança") +
+                            "! Agora faça login.");
                     break;
 
                 case 3:
                     System.out.println("Saindo...");
-                    return null;  // <- retorna null se sair sem logar
+                    return null;
 
                 default:
                     System.out.println("Opção inválida.");
             }
         }
+    }
+
+    public static TipoConta getTipoConta() {
+        return tipoConta;
     }
 }
